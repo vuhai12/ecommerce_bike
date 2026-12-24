@@ -37,8 +37,6 @@ const Header = () => {
     }
   }, [dispatch]);
 
-  console.log("cartData", cartData);
-
   const totalQuantity = cartData?.totalQuantity || 0;
 
   return (
@@ -85,14 +83,20 @@ const Header = () => {
 
         {/* Desktop Right */}
         <div className="hidden lg:flex items-center gap-6 relative">
-          <span
+          <Link to="/login" className="relative">
+            <span className="cursor-pointer">
+              <UserIcon className="w-6 h-6 text-gray-600 hover:text-black transition" />
+            </span>
+          </Link>
+
+          {/* <span
             className="cursor-pointer"
             onClick={() =>
               (window.location.href = "https://shopify.com/76608569502/account")
             }
           >
             <UserIcon className="w-6 h-6 text-gray-600 hover:text-black transition" />
-          </span>
+          </span> */}
 
           <Link to="/cart" className="relative">
             <ShoppingCartIcon className="w-6 h-6" />
