@@ -88,7 +88,6 @@ const ProductList = () => {
   };
 
   if (error) return <p>{error}</p>;
-  console.log("list", list);
   return (
     <ProductLayout>
       <Hero />

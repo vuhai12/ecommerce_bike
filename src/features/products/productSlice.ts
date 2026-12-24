@@ -42,7 +42,6 @@ export const fetchProducts = createAsyncThunk<
 >("products/fetchProducts", async (payload: FetchProductsPayload, thunkAPI) => {
   try {
     const data = await getProductsApi(payload);
-    console.log("data =", data);
     return { listProducts: data.products, totalProducts: data.totalProducts };
   } catch (error: any) {
     return thunkAPI.rejectWithValue(
@@ -87,7 +86,6 @@ export const updateProduct = createAsyncThunk<
 >("products/updateProduct", async ({ id, payload }, thunkAPI) => {
   try {
     const data = await updateProductApi(id, payload);
-    console.log("data2222222222222", data);
     return data.product;
   } catch (error: any) {
     return thunkAPI.rejectWithValue(

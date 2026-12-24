@@ -10,7 +10,6 @@ export const getProductsApi = async (
   payload: any,
 ): Promise<ProductResponse> => {
   const response = await apiClient.post("/products", payload);
-  console.log("response", response);
   return response.data;
 };
 
@@ -55,8 +54,6 @@ export const updateProductApi = async (
   payload: ProductFormType,
 ): Promise<ProductUpateResponse> => {
   const formData = new FormData();
-  console.log("id", id);
-  console.log("payload", payload);
 
   formData.append("id", id);
   formData.append("title", payload.title);
@@ -74,8 +71,6 @@ export const updateProductApi = async (
       "Content-Type": undefined,
     },
   });
-
-  console.log("response33333333333", response);
 
   return response.data;
 };

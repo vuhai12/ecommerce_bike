@@ -112,8 +112,6 @@ export const updateCartThunk = createAsyncThunk(
     try {
       const result = await updateCartApi(payload.cartId, payload.lines);
 
-      console.log("resultdddddddđ", result);
-
       if (!result.success) {
         return rejectWithValue(result.message || "update cart failed");
       }

@@ -19,9 +19,6 @@ const Select = ({ options, sortValue, setSortValue }: SelectProps) => {
     options.find((item) => item.id === sortValue)?.label ??
     "Select.best-seller";
 
-  console.log("options", options);
-  console.log("sortValue", sortValue);
-
   return (
     <div className="relative cursor-pointer z-10 ">
       <div

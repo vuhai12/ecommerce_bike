@@ -422,8 +422,7 @@ export default async function handler(req, res) {
       }
     }
 
-    console.log("inventoryItemId:", updatedInventoryItemId);
-    console.log("locationId:", locationId);
+ 
 
     return res.status(200).json({
       success: true,

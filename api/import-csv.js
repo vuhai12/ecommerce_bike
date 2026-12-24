@@ -320,8 +320,6 @@ export default async function handler(req, res) {
             : [],
         });
 
-        console.log("CREATE RESULT", JSON.stringify(createResult, null, 2));
-
         const payload = createResult?.data?.productCreate;
 
         if (payload?.userErrors?.length > 0) {

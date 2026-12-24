@@ -95,12 +95,6 @@ export default async function handler(req, res) {
     });
 
     const updateData = await updateResponse.json();
-    console.log("=== SHOPIFY RESPONSE ===");
-    console.log(JSON.stringify(updateData, null, 2));
-
-    console.log("=== REQUEST SEND ===");
-    console.log("cartId:", cartId);
-    console.log("lines:", JSON.stringify(lines, null, 2));
 
     const errors = updateData?.data?.cartLinesUpdate?.userErrors || [];
 
