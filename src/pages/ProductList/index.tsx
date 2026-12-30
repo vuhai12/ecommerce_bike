@@ -12,6 +12,7 @@ import { SlidersHorizontal } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { fetchProducts } from "../../features/products/productSlice";
 import ProductSkeleton from "@components/ProductSkeleton";
+import SearchBar from "./components/SearchBar";
 
 const listCategory = [
   { label: "Comfort", handle: "comfort" },
@@ -34,6 +35,7 @@ const ProductList = () => {
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 3000]);
   const [pageCurrent, setPageCurrent] = useState(1);
   const [isShowFilterBar, setIsShowFilterBar] = useState(false);
+  const [searchKeyword, setSearchKeyword] = useState("");
 
   const limit = 2;
 
@@ -66,13 +68,30 @@ const ProductList = () => {
         maxPrice: priceRange[1],
         pageCurrent,
         limit,
+        search: searchKeyword,
       }),
     );
   };
 
+  const handleSearch = (keyword: string) => {
+    setSearchKeyword(keyword);
+    setPageCurrent(1);
+
+    dispatch(
+      fetchProducts({
+        collectionHandle: selectedCategory,
+        tabKey: sortValue,
+        minPrice: priceRange[0],
+        maxPrice: priceRange[1],
+        pageCurrent: 1,
+        limit,
+        search: keyword,
+      }),
+    );
+  };
   useEffect(() => {
     fetchProductsByTab();
-  }, [sortValue, selectedCategory, pageCurrent]);
+  }, [sortValue, selectedCategory, pageCurrent, searchKeyword]);
 
   const handlePriceChangeComplete = (range: [number, number]) => {
     setPriceRange(range);
@@ -91,6 +110,7 @@ const ProductList = () => {
   return (
     <ProductLayout>
       <Hero />
+      <SearchBar onSearch={handleSearch} />
 
       <div className="bg-gray-50 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
